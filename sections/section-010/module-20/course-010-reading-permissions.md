@@ -111,7 +111,7 @@ stat -c '%a %A %n' hull-check.sh probe.env logs
 ```
 
 > [!TIP]
-> **Why this matters for cloud native:** when a container fails with `Permission denied`, the cause is often a file in the image owned by `root` with the mode `-rw-------`, read by a program that runs as a normal user. `ls -l` inside the container shows it at once.
+> **Why this matters for Cloud Native:** when a container fails with `Permission denied`, the cause is often a file in the image owned by `root` with the mode `-rw-------`, read by a program that runs as a normal user. `ls -l` inside the container shows it at once.
 
 > [!NOTE]
 > Fedora and RHEL print the same permission string. On a system with SELinux enabled, `ls -l` adds a `.` after the string, such as `-rw-r--r--.`, to show that the file has an SELinux label. The nine permission characters mean the same.

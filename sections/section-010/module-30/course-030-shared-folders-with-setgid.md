@@ -124,7 +124,7 @@ logout
 ```
 
 > [!TIP]
-> **Why this matters for cloud native:** when a Kubernetes Pod sets `fsGroup`, Kubernetes gives the files in the volume that group and sets the setgid bit on its folders, the same pattern as here. New files from every container in the Pod then belong to the shared group.
+> **Why this matters for Cloud Native:** when a Kubernetes Pod sets `fsGroup`, Kubernetes gives the files in the volume that group and sets the setgid bit on its folders, the same pattern as here. New files from every container in the Pod then belong to the shared group.
 
 > [!NOTE]
 > Fedora and RHEL use the same setgid, sticky and setuid bits. On a system with SELinux enforcing, a shared folder can also need the right SELinux label.

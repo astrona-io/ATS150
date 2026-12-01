@@ -172,7 +172,7 @@ id: ‘nova-150’: no such user
 ```
 
 > [!TIP]
-> **Why this matters for cloud native:** the same rule of least privilege runs through cloud native tools. A container should run as a normal user, and Kubernetes gives each program only the rights its job needs. Granting `sudo` to a whole team is the server version of giving every pod administrator rights.
+> **Why this matters for Cloud Native:** the same rule of least privilege runs through Cloud Native tools. A container should run as a normal user, and Kubernetes gives each program only the rights its job needs. Granting `sudo` to a whole team is the server version of giving every pod administrator rights.
 
 You can now run one command as `root` with `sudo`, open a `root` shell when you must, and create, change and remove a user who may use `sudo`. Every change went through a command, and every one has its undo.
 

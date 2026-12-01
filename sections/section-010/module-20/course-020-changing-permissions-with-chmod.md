@@ -158,7 +158,7 @@ drwxr-xr-x 2 student student 22 Dec  1 12:13 logs
 `chmod -R` changes a folder and everything inside it. Use it with care: `chmod -R 644` on a folder takes `x` away from every folder inside it, and then nobody can enter them.
 
 > [!TIP]
-> **Why this matters for cloud native:** Kubernetes mounts a Secret into a Pod as files, and the `defaultMode` field of the volume sets their mode, `0644` unless you choose. Tools such as `ssh` refuse a private key that others can read, so `0600` and `0400` are the values you set most often.
+> **Why this matters for Cloud Native:** Kubernetes mounts a Secret into a Pod as files, and the `defaultMode` field of the volume sets their mode, `0644` unless you choose. Tools such as `ssh` refuse a private key that others can read, so `0600` and `0400` are the values you set most often.
 
 > [!NOTE]
 > Fedora and RHEL use the same `chmod`, with the same symbolic and numeric forms.

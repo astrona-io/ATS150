@@ -140,7 +140,7 @@ fi
 ```
 
 > [!TIP]
-> **Why this matters for cloud native:** a container gets its umask from the image and the runtime, usually `0022`. When a program writes files to a shared volume and other containers cannot change them, compare the umask of each container with the mode of the files.
+> **Why this matters for Cloud Native:** a container gets its umask from the image and the runtime, usually `0022`. When a program writes files to a shared volume and other containers cannot change them, compare the umask of each container with the mode of the files.
 
 > [!NOTE]
 > Fedora and RHEL also give normal users a private group, and set the umask in `/etc/login.defs` and `/etc/profile`. Run `umask` to see the value on your system.

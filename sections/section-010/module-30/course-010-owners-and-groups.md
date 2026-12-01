@@ -142,7 +142,7 @@ ls -l route.txt
 Leave the login shell with `exit`. Keep the group `pilots-150`: the shared folder uses it. To remove it later, run `sudo gpasswd -d vega-150 pilots-150`, the same for `student`, and then `sudo groupdel pilots-150`.
 
 > [!TIP]
-> **Why this matters for cloud native:** the `securityContext` of a Kubernetes Pod sets `runAsUser`, `runAsGroup` and `fsGroup`. With `fsGroup`, Kubernetes changes the group of the files in a volume, exactly as `chgrp` does, so a container that runs as a normal user can still write to them.
+> **Why this matters for Cloud Native:** the `securityContext` of a Kubernetes Pod sets `runAsUser`, `runAsGroup` and `fsGroup`. With `fsGroup`, Kubernetes changes the group of the files in a volume, exactly as `chgrp` does, so a container that runs as a normal user can still write to them.
 
 > [!NOTE]
 > Fedora and RHEL use the same `chown`, `chgrp`, `groupadd`, `usermod -aG` and `gpasswd` commands.

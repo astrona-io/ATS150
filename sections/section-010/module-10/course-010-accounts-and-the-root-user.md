@@ -101,7 +101,7 @@ The second line shows a different kind of account. `daemon` is a system account:
 Because `root` can do everything, a typing mistake as `root` can delete the whole system. That is why you work as a normal user and become `root` only for the commands that need it.
 
 > [!TIP]
-> **Why this matters for cloud native:** a container image sets the user its program runs as, and many images still run as `root` (user ID 0). Kubernetes lets you refuse that with `runAsNonRoot: true` and pick a number with `runAsUser`. The kernel checks those numbers exactly as it checks yours.
+> **Why this matters for Cloud Native:** a container image sets the user its program runs as, and many images still run as `root` (user ID 0). Kubernetes lets you refuse that with `runAsNonRoot: true` and pick a number with `runAsUser`. The kernel checks those numbers exactly as it checks yours.
 
 > [!NOTE]
 > Fedora and RHEL use the same three files, the same fields and user ID 0 for `root`. Their normal users also start at user ID 1000.
