@@ -1,9 +1,30 @@
 # Linux Fundamentals - Users, Groups And Permissions (ATS150)
 
-The third domain of the Astrona **Linux Fundamentals** course (ATP028): users and root, file permissions, and ownership and groups. It is 20% of the course. It is an Astrona course, not a certification.
+Learn who may do what on a Linux server. This course is the third domain of the Astrona **Linux Fundamentals** track (ATP028), worth 20% of the track. It is written for people who are new to Linux: every term is explained, every command is shown with its real output, and every change comes with a way to undo it.
 
-The course material is being written on a branch and arrives in a pull request.
+You read how each idea works, try it in your own playground, and then prove it in a graded lab. Take the course on [Astrona](https://astrona.io/courses/linux-fundamentals).
 
-## Licenses
+## What you will learn
 
-This course is created by Astrona.io. The course content uses [CC BY-NC-SA 4.0](LICENSE-CONTENT) and the code uses the [AGPL v3](LICENSE). [NOTICE](NOTICE) explains which part uses which license.
+**Users, groups and permissions.** How Linux keeps user accounts, how `root` and `sudo` work, how to read and change file permissions, and how to share files with a group.
+
+- Users And Root
+- File Permissions
+- Ownership And Umask
+
+## How the course works
+
+- **Reading pages** explain one idea at a time, with real commands and output.
+- **Playgrounds** are private, ungraded Ubuntu 24.04 virtual machines, for following along.
+- **Labs** give you a short task in a fresh virtual machine and grade the result.
+- **Knowledge checks** close each module with a short quiz, and a final quiz closes the course.
+
+You start playgrounds and labs with the `astrona` CLI, and work in a browser workspace with a terminal ready to use. The track has no certification exam.
+
+## Contributing
+
+Found a mistake or want to improve something? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Created by Astrona.io. Course content is licensed under [CC BY-NC-SA 4.0](LICENSE-CONTENT), and code under [AGPL v3](LICENSE). See [NOTICE](NOTICE) for details.

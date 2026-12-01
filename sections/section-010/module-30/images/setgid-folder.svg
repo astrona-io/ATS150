@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">The group of a new file, with and without setgid on the folder</title>
+  <desc id="desc">The user student, primary group student, creates a file. In the folder /srv/flight-plans-150 with mode 2770 and setgid, the new file gets the folder's group pilots-150, and vega-150 can change it. In the same folder without setgid, mode 770, the new file gets the group student, and vega-150 cannot change it.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .line { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+    .strong { font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect class="box" x="20" y="110" width="170" height="64" rx="8"/>
+  <text class="strong" x="105" y="136" text-anchor="middle">user student</text>
+  <text class="code" x="105" y="158" text-anchor="middle">primary group student</text>
+  <path class="line" d="M194,130 L260,70"/>
+  <path class="line" d="M194,155 L260,220"/>
+  <rect class="box" x="264" y="36" width="240" height="64" rx="8"/>
+  <text class="code" x="384" y="62" text-anchor="middle">drwxrws--- (2770)</text>
+  <text x="384" y="84" text-anchor="middle">setgid on the folder</text>
+  <rect class="box" x="264" y="190" width="240" height="64" rx="8"/>
+  <text class="code" x="384" y="216" text-anchor="middle">drwxrwx--- (770)</text>
+  <text x="384" y="238" text-anchor="middle">no setgid</text>
+  <path class="line" d="M508,68 L560,68"/>
+  <path class="line" d="M508,222 L560,222"/>
+  <rect class="ok" x="564" y="36" width="236" height="64" rx="8"/>
+  <text class="code" x="682" y="62" text-anchor="middle">student pilots-150</text>
+  <text x="682" y="84" text-anchor="middle">vega-150 can change it</text>
+  <rect class="bad" x="564" y="190" width="236" height="64" rx="8"/>
+  <text class="code" x="682" y="216" text-anchor="middle">student student</text>
+  <text x="682" y="238" text-anchor="middle">vega-150 can only read it</text>
+  <text class="strong" x="682" y="24" text-anchor="middle">new file: owner, group</text>
+  <text x="410" y="288" text-anchor="middle">Both folders: owner root, group pilots-150, members student and vega-150.</text>
+</svg>

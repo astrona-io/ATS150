@@ -1,0 +1,62 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-150-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM. The image reference below is the only place to
+  # change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: crew-group
+    description: "The group crew-150 exists, and student and vega-150 are members"
+    type: file
+    source: vm/validate-crew-group.sh
+    points: 1
+  - name: shared-folder
+    description: "/srv/crew-150 is owned by root and the group crew-150, with the mode 2770"
+    type: file
+    source: vm/validate-shared-folder.sh
+    points: 1
+  - name: umask
+    description: "A new bash shell of student starts with the umask 0007"
+    type: file
+    source: vm/validate-umask.sh
+    points: 1
+  - name: manifest
+    description: "/srv/crew-150/manifest.txt holds Fuel 1500, belongs to student and crew-150, with the mode 660"
+    type: file
+    source: vm/validate-manifest.sh
+    points: 1

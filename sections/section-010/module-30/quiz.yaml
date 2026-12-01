@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats150-010-03
+course_id: ATS150
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Ownership And Umask
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats150-010-03-q01
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Change the owner and the group of a file.
+  source_readings:
+  - sections/section-010/module-30/course-010-owners-and-groups.md
+  prompt: Which command gives `report.txt` to the user `kai` and the group `ops` in one step?
+  options:
+  - id: a
+    text: '`sudo chown kai:ops report.txt`'
+    explanation: Correct. `chown` takes `owner:group`.
+  - id: b
+    text: '`sudo chgrp kai:ops report.txt`'
+    explanation: '`chgrp` changes only the group.'
+  - id: c
+    text: '`chown kai:ops report.txt`'
+    explanation: Only `root` may change the owner, so it needs `sudo`.
+  - id: d
+    text: '`sudo chmod kai:ops report.txt`'
+    explanation: '`chmod` changes the mode, not the owner.'
+  correct_option: a
+  explanation: '`chown <user>:<group>` changes both at once, and changing the owner needs `root`.'
+- id: ats150-010-03-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain when a new group membership takes effect.
+  source_readings:
+  - sections/section-010/module-30/course-010-owners-and-groups.md
+  prompt: You ran `sudo usermod -aG ops student`. `id -nG student` lists `ops`, but `id` in your shell does not. Why?
+  options:
+  - id: a
+    text: A process gets its groups when the login starts; a new login picks up `ops`.
+    explanation: Correct. The running shell keeps the groups it started with.
+  - id: b
+    text: '`usermod` failed and must be run again.'
+    explanation: '`id -nG student` reads the files and shows the change worked.'
+  - id: c
+    text: The group `ops` needs a password first.
+    explanation: Groups need no password for this.
+  - id: d
+    text: '`-aG` only takes effect after a reboot.'
+    explanation: A new login is enough; no reboot is needed.
+  correct_option: a
+  explanation: Log out and in, or start a new login, to get the new group.
+- id: ats150-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Work out the mode of a new file from the umask.
+  source_readings:
+  - sections/section-010/module-30/course-020-default-permissions-with-umask.md
+  prompt: The umask is `0027`. Which mode does `touch new.txt` give the new file?
+  options:
+  - id: a
+    text: '`640` (`rw-r-----`)'
+    explanation: Correct. `666` without the bits in `027` is `640`.
+  - id: b
+    text: '`750` (`rwxr-x---`)'
+    explanation: That is the mode of a new folder; files start from `666`.
+  - id: c
+    text: '`027` (`----w-rwx`)'
+    explanation: The umask is a list of bits to remove, not the mode.
+  - id: d
+    text: '`644` (`rw-r--r--`)'
+    explanation: '`644` comes from the umask `0022`.'
+  correct_option: a
+  explanation: Files start from `666` and folders from `777`; the umask removes bits.
+- id: ats150-010-03-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Change the umask for every new shell.
+  source_readings:
+  - sections/section-010/module-30/course-020-default-permissions-with-umask.md
+  prompt: You want every new `bash` shell to start with the umask `0077`. What do you do?
+  options:
+  - id: a
+    text: Add the line `umask 0077` to `~/.bashrc`.
+    explanation: Correct. `bash` reads `~/.bashrc` each time it starts.
+  - id: b
+    text: Run `umask 0077` once in the current shell.
+    explanation: That value is lost when the shell ends.
+  - id: c
+    text: Run `chmod 0077 ~`.
+    explanation: That changes the mode of your home folder, not the umask.
+  - id: d
+    text: Run `chmod -R 700 ~`.
+    explanation: That changes files that exist, not new files.
+  correct_option: a
+  explanation: A line in `~/.bashrc` sets the umask for every new `bash` shell.
+- id: ats150-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the default umask on Ubuntu.
+  source_readings:
+  - sections/section-010/module-30/course-020-default-permissions-with-umask.md
+  prompt: On Ubuntu, a normal user logs in with the umask `0002`. Why is it safe to leave write for the group?
+  options:
+  - id: a
+    text: Each user has a private primary group of the same name, and nobody else is in it.
+    explanation: Correct. New files go to that private group.
+  - id: b
+    text: The group bits are ignored on Ubuntu.
+    explanation: Linux checks the group set for every member of the group.
+  - id: c
+    text: Only `root` can create files.
+    explanation: Every user creates files in their own folders.
+  - id: d
+    text: The umask `0002` removes every bit for the group.
+    explanation: '`0002` removes only write for others.'
+  correct_option: a
+  explanation: With user private groups, group write gives nobody extra access until you share a group on purpose.
+- id: ats150-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Build a shared folder with the setgid bit.
+  source_readings:
+  - sections/section-010/module-30/course-030-shared-folders-with-setgid.md
+  prompt: '`/srv/team` belongs to `root:team` and has the mode `770`. New files there get the private group of their creator. Which command fixes that?'
+  options:
+  - id: a
+    text: '`sudo chmod 2770 /srv/team`'
+    explanation: Correct. Setgid gives new files the folder's group.
+  - id: b
+    text: '`sudo chmod 1770 /srv/team`'
+    explanation: '`1` is the sticky bit; it controls who may delete files.'
+  - id: c
+    text: '`sudo chmod 4770 /srv/team`'
+    explanation: '`4` is setuid, which matters for programs, not folders.'
+  - id: d
+    text: '`sudo chmod 777 /srv/team`'
+    explanation: This opens the folder to everybody and does not change the group of new files.
+  correct_option: a
+  explanation: The `2` in front of the mode sets setgid, shown as `s` in the group set.
+- id: ats150-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recognise the sticky bit and setuid.
+  source_readings:
+  - sections/section-010/module-30/course-030-shared-folders-with-setgid.md
+  prompt: '`ls -ld /tmp` shows `drwxrwxrwt`. What does the `t` mean?'
+  options:
+  - id: a
+    text: Every user may create files, but only the owner of a file may delete or rename it.
+    explanation: Correct. That is the sticky bit.
+  - id: b
+    text: New files get the group of the folder.
+    explanation: That is setgid, shown as `s` in the group set.
+  - id: c
+    text: Programs in the folder run as `root`.
+    explanation: That is setuid on a file, shown as `s` in the owner set.
+  - id: d
+    text: Files in the folder are deleted at once.
+    explanation: The sticky bit does not delete files.
+  correct_option: a
+  explanation: The sticky bit, `1`, protects each user's files in a folder that everybody may write.
+- id: ats150-010-03-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Combine setgid and the umask for a shared folder.
+  source_readings:
+  - sections/section-010/module-30/course-030-shared-folders-with-setgid.md
+  prompt: In a `2770` folder of the group `team`, a member with the umask `0022` creates a file. What can the other members do with it?
+  options:
+  - id: a
+    text: Read it, but not change it, because the file gets `644`.
+    explanation: Correct. Setgid sets the group; the umask still removes group write.
+  - id: b
+    text: Read and change it, because setgid gives the group write.
+    explanation: Setgid sets the group, not the mode.
+  - id: c
+    text: Nothing, because the file keeps the creator's private group.
+    explanation: Setgid gives the file the group `team`.
+  - id: d
+    text: Delete only, because the folder is `2770`.
+    explanation: Deleting is allowed by the folder, but the file itself is `644`.
+  correct_option: a
+  explanation: A shared folder needs both the setgid bit and a umask such as `0002` or `0007`.
