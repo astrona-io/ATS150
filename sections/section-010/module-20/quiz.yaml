@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats150-010-02
+course_id: ATS150
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: File Permissions
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats150-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the file type and the permission sets in ls -l.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-permissions.md
+  prompt: '`ls -l` shows `drwxr-x---` for an entry. What is it, and what may the group do?'
+  options:
+  - id: a
+    text: A folder; the group may list it and enter it.
+    explanation: Correct. `d` is a folder, and the group set is `r-x`.
+  - id: b
+    text: A file; the group may read and run it.
+    explanation: The first character `d` means a folder, not a file.
+  - id: c
+    text: A folder; the group may create files in it.
+    explanation: Creating files needs `w`, and the group set is `r-x`.
+  - id: d
+    text: A folder; only the group may use it.
+    explanation: The owner set `rwx` gives the owner every permission.
+  correct_option: a
+  explanation: The first character is the type, then come the owner, group and others sets.
+- id: ats150-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what execute means on a file.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-permissions.md
+  prompt: You own `run.sh` with the mode `-rw-r--r--`. What happens when you type `./run.sh`?
+  options:
+  - id: a
+    text: '`bash` prints `Permission denied`, because the file has no `x`.'
+    explanation: Correct. Running a file as a program needs `x`.
+  - id: b
+    text: The script runs, because you own it.
+    explanation: Owning the file does not add `x`.
+  - id: c
+    text: The script runs, because you may read it.
+    explanation: '`r` lets you read the content, not run it.'
+  - id: d
+    text: The file is deleted.
+    explanation: Running a file never deletes it.
+  correct_option: a
+  explanation: A file runs as a program only when the set that applies to you has `x`.
+- id: ats150-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what execute means on a folder.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-permissions.md
+  prompt: A folder you own has the mode `drw-r-xr-x`. What can you do?
+  options:
+  - id: a
+    text: List the names in it, but not enter it or open the files in it.
+    explanation: Correct. `r` lists names, and without `x` you cannot reach the files.
+  - id: b
+    text: Enter it and open every file in it.
+    explanation: Entering a folder and reaching its files needs `x`.
+  - id: c
+    text: Nothing at all.
+    explanation: '`r` still lets `ls` read the names.'
+  - id: d
+    text: Open the files, but not list the names.
+    explanation: It is the other way around.
+  correct_option: a
+  explanation: On a folder, `r` lists names, `w` changes entries and `x` lets you enter it.
+- id: ats150-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Change one permission with the symbolic form of chmod.
+  source_readings:
+  - sections/section-010/module-20/course-020-changing-permissions-with-chmod.md
+  prompt: Which command lets only the owner run `run.sh` and leaves every other bit as it is?
+  options:
+  - id: a
+    text: '`chmod u+x run.sh`'
+    explanation: Correct. `u` is the owner and `+x` adds execute.
+  - id: b
+    text: '`chmod +x run.sh`'
+    explanation: Without a who, `+x` adds execute for everybody.
+  - id: c
+    text: '`chmod 700 run.sh`'
+    explanation: This also takes read away from the group and others.
+  - id: d
+    text: '`chmod o+x run.sh`'
+    explanation: '`o` is others, not the owner.'
+  correct_option: a
+  explanation: The symbolic form changes only the bits you name.
+- id: ats150-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Convert a permission string to the numeric form.
+  source_readings:
+  - sections/section-010/module-20/course-020-changing-permissions-with-chmod.md
+  prompt: Which number gives the mode `rw-r-----`?
+  options:
+  - id: a
+    text: '`640`'
+    explanation: Correct. `rw-` is 4+2, `r--` is 4 and `---` is 0.
+  - id: b
+    text: '`644`'
+    explanation: '`644` lets others read too.'
+  - id: c
+    text: '`750`'
+    explanation: '`750` is `rwxr-x---`.'
+  - id: d
+    text: '`460`'
+    explanation: The digits are in the order owner, group, others.
+  correct_option: a
+  explanation: Read is 4, write is 2 and execute is 1; add them in each set.
+- id: ats150-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose the mode for a private file.
+  source_readings:
+  - sections/section-010/module-20/course-020-changing-permissions-with-chmod.md
+  prompt: A file holds a private key. Only you may read and change it. Which command sets that?
+  options:
+  - id: a
+    text: '`chmod 600 key.pem`'
+    explanation: Correct. `600` is `rw-------`.
+  - id: b
+    text: '`chmod 644 key.pem`'
+    explanation: '`644` lets every user read the key.'
+  - id: c
+    text: '`chmod 700 key.pem`'
+    explanation: '`700` also adds `x`, which a key does not need.'
+  - id: d
+    text: '`chmod 777 key.pem`'
+    explanation: '`777` lets every user read and change the key.'
+  correct_option: a
+  explanation: Private files are `600`; private folders are `700`, because folders need `x`.
+- id: ats150-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose the mode for a private folder.
+  source_readings:
+  - sections/section-010/module-20/course-020-changing-permissions-with-chmod.md
+  prompt: After `chmod 600 keys`, the owner cannot open any file in the folder `keys`. Which mode fixes it and keeps the folder private?
+  options:
+  - id: a
+    text: '`700`'
+    explanation: Correct. A folder needs `x` to be entered.
+  - id: b
+    text: '`644`'
+    explanation: '`644` still has no `x` and lets others list the names.'
+  - id: c
+    text: '`755`'
+    explanation: '`755` lets every user enter the folder.'
+  - id: d
+    text: '`400`'
+    explanation: '`400` has no `x` either.'
+  correct_option: a
+  explanation: '`700` gives the owner `rwx` and nobody else anything.'

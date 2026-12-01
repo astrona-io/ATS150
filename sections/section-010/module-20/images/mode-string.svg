@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" width="820" height="230" role="img" aria-labelledby="title desc">
+  <title id="title">The parts of the permission string -rwxr-xr-x</title>
+  <desc id="desc">The permission string -rwxr-xr-x split into four parts. The first character is the file type, a dash for a regular file or d for a directory. Then three sets of read, write and execute: rwx for the owner (u), r-x for the group (g) and r-x for others (o).</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .grp { fill: #e8f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 26px; font-weight: 600; }
+    .strong { font-weight: 600; }
+  </style>
+  <rect class="box" x="60" y="30" width="80" height="64" rx="8"/>
+  <text class="code" x="100" y="72" text-anchor="middle">-</text>
+  <rect class="ok" x="170" y="30" width="170" height="64" rx="8"/>
+  <text class="code" x="255" y="72" text-anchor="middle">rwx</text>
+  <rect class="grp" x="370" y="30" width="170" height="64" rx="8"/>
+  <text class="code" x="455" y="72" text-anchor="middle">r-x</text>
+  <rect class="ask" x="570" y="30" width="170" height="64" rx="8"/>
+  <text class="code" x="655" y="72" text-anchor="middle">r-x</text>
+  <text class="strong" x="100" y="125" text-anchor="middle">file type</text>
+  <text x="100" y="148" text-anchor="middle">- file, d folder</text>
+  <text class="strong" x="255" y="125" text-anchor="middle">owner (u)</text>
+  <text x="255" y="148" text-anchor="middle">read, write, execute</text>
+  <text class="strong" x="455" y="125" text-anchor="middle">group (g)</text>
+  <text x="455" y="148" text-anchor="middle">read, execute</text>
+  <text class="strong" x="655" y="125" text-anchor="middle">others (o)</text>
+  <text x="655" y="148" text-anchor="middle">read, execute</text>
+  <text x="410" y="200" text-anchor="middle">In each set the order is always r, w, x. A dash (-) means that permission is off.</text>
+</svg>

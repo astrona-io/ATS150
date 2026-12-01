@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="860" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">The seven fields of a line in /etc/passwd</title>
+  <desc id="desc">The line student:x:1001:1001::/home/student:/bin/bash split at the colons into seven fields: user name student, password field x (the password is in /etc/shadow), user ID 1001, group ID 1001 of the primary group, an empty comment, the home folder /home/student and the login shell /bin/bash.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; font-weight: 600; }
+    .strong { font-weight: 600; }
+  </style>
+  <rect class="ok" x="20" y="30" width="100" height="50" rx="8"/>
+  <text class="code" x="70" y="61" text-anchor="middle">student</text>
+  <rect class="box" x="130" y="30" width="50" height="50" rx="8"/>
+  <text class="code" x="155" y="61" text-anchor="middle">x</text>
+  <rect class="ask" x="190" y="30" width="80" height="50" rx="8"/>
+  <text class="code" x="230" y="61" text-anchor="middle">1001</text>
+  <rect class="ask" x="280" y="30" width="80" height="50" rx="8"/>
+  <text class="code" x="320" y="61" text-anchor="middle">1001</text>
+  <rect class="box" x="370" y="30" width="60" height="50" rx="8"/>
+  <text class="code" x="400" y="61" text-anchor="middle"> </text>
+  <rect class="box" x="440" y="30" width="190" height="50" rx="8"/>
+  <text class="code" x="535" y="61" text-anchor="middle">/home/student</text>
+  <rect class="box" x="640" y="30" width="200" height="50" rx="8"/>
+  <text class="code" x="740" y="61" text-anchor="middle">/bin/bash</text>
+  <text class="strong" x="70" y="115" text-anchor="middle">user name</text>
+  <text class="strong" x="155" y="115" text-anchor="middle">password</text>
+  <text x="155" y="137" text-anchor="middle">in /etc/shadow</text>
+  <text class="strong" x="230" y="115" text-anchor="middle">user ID</text>
+  <text x="230" y="137" text-anchor="middle">(UID)</text>
+  <text class="strong" x="320" y="115" text-anchor="middle">group ID</text>
+  <text x="320" y="137" text-anchor="middle">primary group</text>
+  <text class="strong" x="400" y="115" text-anchor="middle">comment</text>
+  <text x="400" y="137" text-anchor="middle">empty</text>
+  <text class="strong" x="535" y="115" text-anchor="middle">home folder</text>
+  <text class="strong" x="740" y="115" text-anchor="middle">login shell</text>
+  <text x="430" y="200" text-anchor="middle">The fields are split by colons ( : ). An empty field still keeps its two colons.</text>
+</svg>

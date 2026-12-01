@@ -1,0 +1,365 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats150-final
+course_id: ATS150
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats150-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a line of /etc/passwd.
+  source_readings:
+  - sections/section-010/module-10/course-010-accounts-and-the-root-user.md
+  prompt: 'Which field of `web:x:998:998::/var/www:/usr/sbin/nologin` shows that `web` is not meant for people to log in?'
+  options:
+  - id: a
+    text: The login shell `/usr/sbin/nologin`.
+    explanation: Correct. `nologin` refuses every interactive login.
+  - id: b
+    text: The password field `x`.
+    explanation: Every account has `x` there; the hash is in `/etc/shadow`.
+  - id: c
+    text: The home folder `/var/www`.
+    explanation: A home folder outside `/home` does not block logins.
+  - id: d
+    text: The empty comment field.
+    explanation: The comment is only a description.
+  correct_option: a
+  explanation: System accounts for services often have `nologin` as their shell and a user ID below 1000.
+- id: ats150-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why /etc/shadow is protected.
+  source_readings:
+  - sections/section-010/module-10/course-010-accounts-and-the-root-user.md
+  prompt: Why can every user read `/etc/passwd`, but only `root` can read `/etc/shadow`?
+  options:
+  - id: a
+    text: '`/etc/shadow` holds the password hashes, and programs need the rest of the account data.'
+    explanation: Correct. Names and user IDs are public; hashes are not.
+  - id: b
+    text: '`/etc/shadow` is a program, not a file.'
+    explanation: It is a text file, like `/etc/passwd`.
+  - id: c
+    text: '`/etc/passwd` holds the passwords in plain text.'
+    explanation: Its password field holds only `x`.
+  - id: d
+    text: '`/etc/shadow` is only used by Fedora.'
+    explanation: Ubuntu uses it too.
+  correct_option: a
+  explanation: Keeping the hashes in a separate file lets everybody read the account list safely.
+- id: ats150-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Open and leave a root shell with sudo.
+  source_readings:
+  - sections/section-010/module-10/course-020-sudo-and-new-users.md
+  prompt: You need several commands as `root`. Which is the safe way to work?
+  options:
+  - id: a
+    text: Run `sudo -i`, run the commands and leave with `exit` as soon as you are done.
+    explanation: Correct. The prompt ends in `#` while you are `root`.
+  - id: b
+    text: Log in as `root` for the whole day.
+    explanation: One wrong command as `root` can break the whole system.
+  - id: c
+    text: Give your user the user ID 0.
+    explanation: That makes your user `root` all the time.
+  - id: d
+    text: Run `chmod 777 /`.
+    explanation: That breaks the security of the whole system.
+  correct_option: a
+  explanation: Use `root` only for the commands that need it, then go back to your normal user.
+- id: ats150-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Allow a user to use sudo on Fedora and RHEL.
+  source_readings:
+  - sections/section-010/module-10/course-020-sudo-and-new-users.md
+  prompt: On a Fedora server, which command lets `kai` use `sudo`?
+  options:
+  - id: a
+    text: '`sudo usermod -aG wheel kai`'
+    explanation: Correct. Fedora and RHEL use the group `wheel`.
+  - id: b
+    text: '`sudo usermod -aG sudo kai`'
+    explanation: The group `sudo` is the Ubuntu and Debian name.
+  - id: c
+    text: '`sudo usermod -G wheel kai`'
+    explanation: Without `-a`, every other extra group of `kai` is lost.
+  - id: d
+    text: '`sudo passwd wheel kai`'
+    explanation: '`passwd` sets passwords; it does not add group members.'
+  correct_option: a
+  explanation: The group differs between distributions; the `usermod -aG` command is the same.
+- id: ats150-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check whether a user has a password.
+  source_readings:
+  - sections/section-010/module-10/course-020-sudo-and-new-users.md
+  prompt: '`sudo passwd -S kai` prints `kai L 2026-12-01 0 99999 7 -1`. What does `L` mean?'
+  options:
+  - id: a
+    text: The account has no usable password yet.
+    explanation: Correct. `useradd` leaves the password locked until you set one.
+  - id: b
+    text: The user is logged in now.
+    explanation: '`passwd -S` shows the password state, not the sessions.'
+  - id: c
+    text: The user may use `sudo`.
+    explanation: That depends on the group `sudo`, not on `passwd`.
+  - id: d
+    text: The password is set and valid.
+    explanation: A set password shows `P`.
+  correct_option: a
+  explanation: Run `sudo passwd kai` to set a password; then `passwd -S` shows `P`.
+- id: ats150-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain which permission set applies to a user.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-permissions.md
+  prompt: 'A file is `----rw----`, owned by `kai` and the group `ops`. `kai` is in `ops`. Can `kai` read it?'
+  options:
+  - id: a
+    text: No. Linux uses the owner set for the owner, and it is empty.
+    explanation: Correct. Only one set applies, and for the owner it is the owner set.
+  - id: b
+    text: Yes, through the group set.
+    explanation: The group set is not used for the owner.
+  - id: c
+    text: Yes, because owners can always read their files.
+    explanation: The owner set decides, and it has no `r`.
+  - id: d
+    text: Only with `cat`, not with `less`.
+    explanation: Every program gets the same answer from the kernel.
+  correct_option: a
+  explanation: The owner may still run `chmod u+r` to give themselves read.
+- id: ats150-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what is needed to delete a file.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-permissions.md
+  prompt: Which permission lets a user delete a file?
+  options:
+  - id: a
+    text: '`w` on the folder that holds the file.'
+    explanation: Correct. Deleting changes the folder, not the file.
+  - id: b
+    text: '`w` on the file itself.'
+    explanation: That lets the user change the content, not delete the file.
+  - id: c
+    text: '`x` on the file itself.'
+    explanation: That lets the user run the file.
+  - id: d
+    text: '`r` on the folder.'
+    explanation: That lets the user list names in the folder.
+  correct_option: a
+  explanation: A folder is a list of names; changing that list needs `w` and `x` on the folder.
+- id: ats150-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the numeric mode from stat.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-permissions.md
+  prompt: '`stat -c %a deploy.sh` prints `750`. What does the group get?'
+  options:
+  - id: a
+    text: Read and execute.
+    explanation: Correct. `5` is `4 + 1`, read and execute.
+  - id: b
+    text: Read, write and execute.
+    explanation: That is `7`, the owner digit.
+  - id: c
+    text: Nothing.
+    explanation: That is `0`, the others digit.
+  - id: d
+    text: Read and write.
+    explanation: That would be `6`.
+  correct_option: a
+  explanation: The digits are owner, group and others; each is the sum of r = 4, w = 2 and x = 1.
+- id: ats150-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Combine several changes in one chmod.
+  source_readings:
+  - sections/section-010/module-20/course-020-changing-permissions-with-chmod.md
+  prompt: '`app.conf` is `rw-rw-rw-`. Which command makes it `rw-r-----`?'
+  options:
+  - id: a
+    text: '`chmod g-w,o-rw app.conf`'
+    explanation: Correct. It removes write from the group and everything from others.
+  - id: b
+    text: '`chmod go-w app.conf`'
+    explanation: That leaves read for others, `rw-r--r--`.
+  - id: c
+    text: '`chmod 604 app.conf`'
+    explanation: That is `rw----r--`.
+  - id: d
+    text: '`chmod g-w, o-rw app.conf`'
+    explanation: The space splits the mode into two arguments and `chmod` fails.
+  correct_option: a
+  explanation: Join symbolic changes with a comma and no spaces; `chmod 640` gives the same mode.
+- id: ats150-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose a safe mode instead of 777.
+  source_readings:
+  - sections/section-010/module-20/course-020-changing-permissions-with-chmod.md
+  prompt: A script fails with `Permission denied`. A colleague suggests `chmod 777 run.sh`. What is the better fix?
+  options:
+  - id: a
+    text: '`chmod 755 run.sh`, so everybody may run it but only the owner may change it.'
+    explanation: Correct. It adds `x` without giving write to everybody.
+  - id: b
+    text: '`chmod 777 run.sh`, because it always works.'
+    explanation: It lets every user on the server change the script.
+  - id: c
+    text: '`chmod 644 run.sh`'
+    explanation: That still has no `x`.
+  - id: d
+    text: '`chmod 600 run.sh`'
+    explanation: That has no `x` either.
+  correct_option: a
+  explanation: Give only the bits that are needed.
+- id: ats150-final-q11
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Change the group of a file without sudo.
+  source_readings:
+  - sections/section-010/module-30/course-010-owners-and-groups.md
+  prompt: You own `plan.txt` and you are in the group `ops` in your current login. Which command works without `sudo`?
+  options:
+  - id: a
+    text: '`chgrp ops plan.txt`'
+    explanation: Correct. The owner may give a file to any of their own groups.
+  - id: b
+    text: '`chown kai plan.txt`'
+    explanation: Changing the owner always needs `root`.
+  - id: c
+    text: '`chgrp root plan.txt`'
+    explanation: You are not in the group `root`.
+  - id: d
+    text: '`groupadd ops2`'
+    explanation: Creating a group changes `/etc/group` and needs `root`.
+  correct_option: a
+  explanation: '`chgrp` needs `sudo` only for a group you are not a member of.'
+- id: ats150-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Remove a user from a group and delete the group.
+  source_readings:
+  - sections/section-010/module-30/course-010-owners-and-groups.md
+  prompt: Which pair of commands removes `kai` from the group `ops` and then deletes the group?
+  options:
+  - id: a
+    text: '`sudo gpasswd -d kai ops`, then `sudo groupdel ops`'
+    explanation: Correct. `gpasswd -d` removes one member.
+  - id: b
+    text: '`sudo userdel kai`, then `sudo groupdel ops`'
+    explanation: That deletes the whole account of `kai`.
+  - id: c
+    text: '`sudo usermod -G ops kai`, then `sudo groupdel ops`'
+    explanation: '`usermod -G ops` makes `ops` the only extra group; it does not remove it.'
+  - id: d
+    text: '`sudo chgrp -d kai ops`'
+    explanation: '`chgrp` changes the group of files.'
+  correct_option: a
+  explanation: Remove the members first, then the group.
+- id: ats150-final-q13
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Work out the mode of a new folder from the umask.
+  source_readings:
+  - sections/section-010/module-30/course-020-default-permissions-with-umask.md
+  prompt: The umask is `0007`. Which mode does `mkdir data` give the new folder?
+  options:
+  - id: a
+    text: '`770` (`rwxrwx---`)'
+    explanation: Correct. `777` without the bits in `007` is `770`.
+  - id: b
+    text: '`660` (`rw-rw----`)'
+    explanation: That is the mode of a new file; folders start from `777`.
+  - id: c
+    text: '`007` (`------rwx`)'
+    explanation: The umask is the bits to remove, not the mode.
+  - id: d
+    text: '`775` (`rwxrwxr-x`)'
+    explanation: That comes from the umask `0002`.
+  correct_option: a
+  explanation: Folders start from `777` and files from `666`; the umask removes bits from both.
+- id: ats150-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what the umask does not change.
+  source_readings:
+  - sections/section-010/module-30/course-020-default-permissions-with-umask.md
+  prompt: You run `umask 0077`. What happens to the files that already exist in your home folder?
+  options:
+  - id: a
+    text: Nothing; the umask only affects files created after it is set.
+    explanation: Correct. Use `chmod` for files that exist.
+  - id: b
+    text: They all become `600`.
+    explanation: The umask never changes existing files.
+  - id: c
+    text: They lose `x` for the owner.
+    explanation: '`0077` does not touch the owner bits.'
+  - id: d
+    text: They move to the group `root`.
+    explanation: The umask does not change groups.
+  correct_option: a
+  explanation: The umask is applied when a file is created, never later.
+- id: ats150-final-q15
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the special bits in a mode.
+  source_readings:
+  - sections/section-010/module-30/course-030-shared-folders-with-setgid.md
+  prompt: '`stat -c "%a %A" /srv/share` prints `2775 drwxrwsr-x`. What does the `s` mean?'
+  options:
+  - id: a
+    text: Setgid; new files in the folder get the folder's group.
+    explanation: Correct. `s` in the group set is setgid, the `2`.
+  - id: b
+    text: Setuid; programs run as the owner.
+    explanation: Setuid shows `s` in the owner set and is the `4`.
+  - id: c
+    text: The sticky bit; only owners may delete their files.
+    explanation: The sticky bit shows `t` in the others set and is the `1`.
+  - id: d
+    text: The folder is a symbolic link.
+    explanation: A symbolic link starts with `l`.
+  correct_option: a
+  explanation: Setuid is 4, setgid is 2 and the sticky bit is 1, in the first of four digits.
+- id: ats150-final-q16
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Plan a shared folder for a team.
+  source_readings:
+  - sections/section-010/module-30/course-030-shared-folders-with-setgid.md
+  prompt: The members of `ops` must create and change each other's files in `/srv/ops`, and nobody else may look in. Which setup does that?
+  options:
+  - id: a
+    text: Folder `root:ops` with `2770`, and the members use a umask such as `0007`.
+    explanation: Correct. Setgid gives the group, and the umask leaves group write.
+  - id: b
+    text: Folder `root:ops` with `770`, and the members use the umask `0022`.
+    explanation: New files get private groups and no group write.
+  - id: c
+    text: Folder `root:root` with `1777`.
+    explanation: Everybody may look in, and only owners may delete their files.
+  - id: d
+    text: Folder `root:ops` with `2777`.
+    explanation: Others may look in and change files.
+  correct_option: a
+  explanation: A shared folder needs the group, setgid and a umask that leaves group write.

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">How rwxr-xr-x becomes 755</title>
+  <desc id="desc">Read is 4, write is 2 and execute is 1. The owner set rwx is 4 plus 2 plus 1, which is 7. The group set r-x is 4 plus 0 plus 1, which is 5. The others set r-x is also 5. Together the mode is 755.</desc>
+  <style>
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .grp { fill: #e8f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .res { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .line { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 24px; font-weight: 600; }
+    .num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; }
+    .strong { font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <text x="410" y="28" text-anchor="middle">r = 4    w = 2    x = 1    - = 0</text>
+  <rect class="ok" x="80" y="50" width="180" height="56" rx="8"/>
+  <text class="code" x="170" y="87" text-anchor="middle">rwx</text>
+  <rect class="grp" x="320" y="50" width="180" height="56" rx="8"/>
+  <text class="code" x="410" y="87" text-anchor="middle">r-x</text>
+  <rect class="ask" x="560" y="50" width="180" height="56" rx="8"/>
+  <text class="code" x="650" y="87" text-anchor="middle">r-x</text>
+  <text class="num" x="170" y="135" text-anchor="middle">4 + 2 + 1</text>
+  <text class="num" x="410" y="135" text-anchor="middle">4 + 0 + 1</text>
+  <text class="num" x="650" y="135" text-anchor="middle">4 + 0 + 1</text>
+  <path class="line" d="M170,145 L170,170"/>
+  <path class="line" d="M410,145 L410,170"/>
+  <path class="line" d="M650,145 L650,170"/>
+  <rect class="res" x="130" y="176" width="80" height="48" rx="8"/>
+  <text class="code" x="170" y="208" text-anchor="middle">7</text>
+  <rect class="res" x="370" y="176" width="80" height="48" rx="8"/>
+  <text class="code" x="410" y="208" text-anchor="middle">5</text>
+  <rect class="res" x="610" y="176" width="80" height="48" rx="8"/>
+  <text class="code" x="650" y="208" text-anchor="middle">5</text>
+  <text class="strong" x="170" y="246" text-anchor="middle">owner</text>
+  <text class="strong" x="410" y="246" text-anchor="middle">group</text>
+  <text class="strong" x="650" y="246" text-anchor="middle">others</text>
+</svg>

@@ -1,0 +1,188 @@
+# Course manifest for ATS150 - Linux Fundamentals: Users, Groups And Permissions (ATP028).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to the Ubuntu manual pages.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS150
+  title: 'Linux Fundamentals: Users, Groups And Permissions'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Users, Groups And Permissions, a
+    domain of Linux Fundamentals: user accounts, root and sudo, file permissions with chmod, ownership,
+    the umask and shared folders with setgid.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Users, Groups And Permissions
+  description: 'Beginner reading, labs and knowledge checks for Users, Groups And Permissions, a
+    domain of Linux Fundamentals: user accounts, root and sudo, file permissions with chmod, ownership,
+    the umask and shared folders with setgid.'
+  status: alpha
+  content:
+  - type: reading
+    title: Users, Groups And Permissions
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Users And Root
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Accounts And The Root User
+    path: sections/section-010/module-10/course-010-accounts-and-the-root-user.md
+  - type: reading
+    title: Sudo And New Users
+    path: sections/section-010/module-10/course-020-sudo-and-new-users.md
+  - type: reading
+    title: Create A User Who May Use Sudo — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Create A User Who May Use Sudo
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: user-accounts
+    task_kind: build
+    learning_goals:
+    - Create a user with a home folder, bash and a password, allow it to use sudo and record its
+      user ID.
+    tags:
+    - linux
+    - users
+    - sudo
+    - useradd
+    resources:
+    - name: useradd
+      url: https://manpages.ubuntu.com/manpages/noble/man8/useradd.8.html
+    - name: usermod
+      url: https://manpages.ubuntu.com/manpages/noble/man8/usermod.8.html
+    - name: passwd
+      url: https://manpages.ubuntu.com/manpages/noble/man1/passwd.1.html
+    - name: sudo
+      url: https://manpages.ubuntu.com/manpages/noble/man8/sudo.8.html
+  - type: reading
+    title: Create A User Who May Use Sudo — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Users And Root'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: File Permissions
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Reading Permissions
+    path: sections/section-010/module-20/course-010-reading-permissions.md
+  - type: reading
+    title: Changing Permissions With Chmod
+    path: sections/section-010/module-20/course-020-changing-permissions-with-chmod.md
+  - type: reading
+    title: Fix The Permissions Of A Script And A Secret — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Fix The Permissions Of A Script And A Secret
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: file-permissions
+    task_kind: troubleshooting
+    learning_goals:
+    - Make a script runnable and make a secrets file and a key folder private with chmod.
+    tags:
+    - linux
+    - permissions
+    - chmod
+    resources:
+    - name: chmod
+      url: https://manpages.ubuntu.com/manpages/noble/man1/chmod.1.html
+    - name: stat
+      url: https://manpages.ubuntu.com/manpages/noble/man1/stat.1.html
+  - type: reading
+    title: Fix The Permissions Of A Script And A Secret — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: File Permissions'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Ownership And Umask
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Owners And Groups
+    path: sections/section-010/module-30/course-010-owners-and-groups.md
+  - type: reading
+    title: Default Permissions With Umask
+    path: sections/section-010/module-30/course-020-default-permissions-with-umask.md
+  - type: reading
+    title: Shared Folders With Setgid
+    path: sections/section-010/module-30/course-030-shared-folders-with-setgid.md
+  - type: reading
+    title: Share A Folder With A Group — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Share A Folder With A Group
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 10m
+    topic: shared-folders
+    task_kind: build
+    learning_goals:
+    - Create a group, a setgid shared folder and a umask, and write a file the group can change.
+    tags:
+    - linux
+    - groups
+    - umask
+    - setgid
+    resources:
+    - name: groupadd
+      url: https://manpages.ubuntu.com/manpages/noble/man8/groupadd.8.html
+    - name: chown
+      url: https://manpages.ubuntu.com/manpages/noble/man1/chown.1.html
+    - name: chmod
+      url: https://manpages.ubuntu.com/manpages/noble/man1/chmod.1.html
+    - name: newgrp
+      url: https://manpages.ubuntu.com/manpages/noble/man1/newgrp.1.html
+  - type: reading
+    title: Share A Folder With A Group — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Ownership And Umask'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 16
+    pass_score: 70

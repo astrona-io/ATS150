@@ -1,0 +1,57 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-150-lab-010-02-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM. The image reference below is the only place to
+  # change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: launch-script
+    description: "launch.sh has the mode 755: the owner can read, write and run it, everyone else can read and run it"
+    type: file
+    source: vm/validate-launch-script.sh
+    points: 1
+  - name: secrets-file
+    description: "secrets.env has the mode 600: only the owner can read and write it"
+    type: file
+    source: vm/validate-secrets-file.sh
+    points: 1
+  - name: keys-folder
+    description: "The folder keys has the mode 700: only the owner can list, enter and change it"
+    type: file
+    source: vm/validate-keys-folder.sh
+    points: 1

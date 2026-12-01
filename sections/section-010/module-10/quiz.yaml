@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats150-010-01
+course_id: ATS150
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Users And Root
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats150-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the user ID and groups of the current user.
+  source_readings:
+  - sections/section-010/module-10/course-010-accounts-and-the-root-user.md
+  prompt: Which command prints your user ID, your primary group and every group you belong to?
+  options:
+  - id: a
+    text: '`id`'
+    explanation: Correct. `id` prints `uid=`, `gid=` and `groups=`.
+  - id: b
+    text: '`whoami`'
+    explanation: '`whoami` prints only the user name.'
+  - id: c
+    text: '`pwd`'
+    explanation: '`pwd` prints the current folder.'
+  - id: d
+    text: '`cat /etc/shadow`'
+    explanation: A normal user may not read `/etc/shadow`, and it holds password hashes, not groups.
+  correct_option: a
+  explanation: '`id` shows the numbers the kernel uses: the user ID, the group ID and the groups.'
+- id: ats150-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a line of /etc/passwd.
+  source_readings:
+  - sections/section-010/module-10/course-010-accounts-and-the-root-user.md
+  prompt: 'In the line `nova:x:1002:1002::/home/nova:/bin/bash` of `/etc/passwd`, what is `/bin/bash`?'
+  options:
+  - id: a
+    text: The login shell of the user.
+    explanation: Correct. The seventh field is the program that starts at login.
+  - id: b
+    text: The home folder of the user.
+    explanation: The home folder is the sixth field, `/home/nova`.
+  - id: c
+    text: The password of the user.
+    explanation: The password field is `x`; the hash is in `/etc/shadow`.
+  - id: d
+    text: The primary group of the user.
+    explanation: The primary group is the group ID in the fourth field.
+  correct_option: a
+  explanation: The fields are name, password, user ID, group ID, comment, home folder and login shell.
+- id: ats150-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what makes root special.
+  source_readings:
+  - sections/section-010/module-10/course-010-accounts-and-the-root-user.md
+  prompt: Why can the account `root` read and change every file?
+  options:
+  - id: a
+    text: Its user ID is 0, and the kernel skips the permission checks for user ID 0.
+    explanation: Correct. The kernel checks the number, and 0 is special.
+  - id: b
+    text: Its name is `root`, and the kernel trusts that name.
+    explanation: The kernel checks numbers, not names.
+  - id: c
+    text: Its home folder is `/root`.
+    explanation: The home folder does not give any rights.
+  - id: d
+    text: It is a member of the group `sudo`.
+    explanation: The group `sudo` matters only to the `sudo` command; `root` needs no group.
+  correct_option: a
+  explanation: User ID 0 is the administrator, and the kernel lets it do everything.
+- id: ats150-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Run one command as root with sudo.
+  source_readings:
+  - sections/section-010/module-10/course-020-sudo-and-new-users.md
+  prompt: On a normal Ubuntu server, which password does `sudo` ask for?
+  options:
+  - id: a
+    text: The password of the user who runs `sudo`.
+    explanation: Correct. `sudo` checks that it is really you, then uses its rules.
+  - id: b
+    text: The password of `root`.
+    explanation: That is how `su` works, not `sudo`.
+  - id: c
+    text: No password ever.
+    explanation: A rule can turn the password off, but the default asks for it.
+  - id: d
+    text: The password of the group `sudo`.
+    explanation: Groups have no password that `sudo` uses.
+  correct_option: a
+  explanation: '`sudo` asks for your own password and remembers it for a short time.'
+- id: ats150-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create a user with a home folder and bash.
+  source_readings:
+  - sections/section-010/module-10/course-020-sudo-and-new-users.md
+  prompt: Which command creates the user `kai` with a home folder and the login shell `bash`?
+  options:
+  - id: a
+    text: '`sudo useradd -m -s /bin/bash kai`'
+    explanation: Correct. `-m` makes the home folder and `-s` sets the shell.
+  - id: b
+    text: '`sudo useradd kai`'
+    explanation: Without options, `useradd` makes no home folder and gives `sh`.
+  - id: c
+    text: '`useradd -m -s /bin/bash kai`'
+    explanation: Without `sudo`, `useradd` cannot write `/etc/passwd`.
+  - id: d
+    text: '`sudo passwd -m kai`'
+    explanation: '`passwd` sets passwords; it does not create accounts.'
+  correct_option: a
+  explanation: '`useradd` needs `root`, `-m` for the home folder and `-s` for the shell.'
+- id: ats150-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Allow a user to use sudo on Ubuntu without losing groups.
+  source_readings:
+  - sections/section-010/module-10/course-020-sudo-and-new-users.md
+  prompt: The user `kai` is in the groups `kai` and `docker`. Which command lets `kai` use `sudo` on Ubuntu and keeps the group `docker`?
+  options:
+  - id: a
+    text: '`sudo usermod -aG sudo kai`'
+    explanation: Correct. `-a` adds the group to the list.
+  - id: b
+    text: '`sudo usermod -G sudo kai`'
+    explanation: Without `-a`, the extra groups are replaced and `docker` is lost.
+  - id: c
+    text: '`sudo usermod -aG wheel kai`'
+    explanation: '`wheel` is the group on Fedora and RHEL, not on Ubuntu.'
+  - id: d
+    text: '`sudo groupadd sudo kai`'
+    explanation: '`groupadd` creates a group; it does not add members.'
+  correct_option: a
+  explanation: Always use `-aG` so `usermod` appends instead of replacing.
+- id: ats150-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Remove a user and its home folder.
+  source_readings:
+  - sections/section-010/module-10/course-020-sudo-and-new-users.md
+  prompt: Which command removes the user `kai` together with its home folder?
+  options:
+  - id: a
+    text: '`sudo userdel -r kai`'
+    explanation: Correct. `-r` also removes the home folder.
+  - id: b
+    text: '`sudo userdel kai`'
+    explanation: Without `-r`, the home folder stays on the disk.
+  - id: c
+    text: '`sudo gpasswd -d kai sudo`'
+    explanation: This removes `kai` from the group `sudo` only.
+  - id: d
+    text: '`sudo rm -r /home/kai`'
+    explanation: This removes the folder but leaves the account.
+  correct_option: a
+  explanation: '`userdel -r` removes the account and its home folder in one step.'
